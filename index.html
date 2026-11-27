@@ -165,7 +165,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
         Download for Android
       </a>
-      <p class="meta">Free APK, about 29 MB. Android 8 or newer. <a href="#download">Other versions</a></p>
+      <p class="meta">Free APK, about 81 MB (the car-recognition model is built in, so scanning works offline). Android 8 or newer. <a href="#download">Other versions</a></p>
     </div>
     <div class="phones" aria-hidden="true">
       <div class="phone a glass"><img src="assets/dex.jpg" alt="" loading="eager"></div>
@@ -180,7 +180,7 @@
       <div class="feat glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
         <h3>Scan any car</h3>
-        <p>Take a photo or pick one from your gallery. The app checks there's really a car in it, right on your phone.</p>
+        <p>Point the built-in camera at a car and SpotDex names it live, then fills in the model, year and colour for you. All on your phone, no internet needed.</p>
       </div>
       <div class="feat glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
@@ -242,13 +242,13 @@
     <div class="dl glass">
       <img src="assets/icon.svg" alt="" width="72" height="72" style="border-radius:18px;margin-bottom:14px">
       <h2>Get SpotDex</h2>
-      <p class="sub" style="margin:0 auto">Version 1.0 · Android 8.0 or newer · Free forever</p>
+      <p class="sub" style="margin:0 auto">Version 1.1 · Android 8.0 or newer · Free forever</p>
       <div class="row">
         <a class="btn" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm64.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
-          Standard (most phones) · 29 MB
+          Standard (most phones) · 81 MB
         </a>
-        <a class="btn ghost" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm32.apk">Older phones (32-bit) · 21 MB</a>
+        <a class="btn ghost" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm32.apk">Older phones (32-bit) · 79 MB</a>
       </div>
       <p class="meta">If the standard version says "App not installed", your phone needs the 32-bit version.</p>
     </div>
@@ -258,7 +258,8 @@
     <h2>Questions</h2>
     <details class="glass"><summary>Is it really free?</summary><p>Yes. No ads, no subscription, no in-app purchases and no scan limits. The app has no server and collects nothing about you.</p></details>
     <details class="glass"><summary>Does it work in my country?</summary><p>Yes, everywhere, including Bangladesh. The car list, the map and everything else work worldwide, and prices can be shown in your local currency, like taka.</p></details>
-    <details class="glass"><summary>How does it recognise the car?</summary><p>Your phone checks there's a vehicle in the photo, then you pick the exact model from the built-in list of 330 cars. Want it automatic? Add your own free AI key (Google Gemini, Groq and others offer free tiers) in Settings.</p></details>
+    <details class="glass"><summary>How does it recognise the car?</summary><p>A small recognition model inside the app compares your photo with all 330 cars in the Dex and picks the best match, with two backup guesses if it's wrong. It works offline. The year is an estimate from the car's generation, so fix it if you know better. For even sharper results you can add your own free AI key in Settings.</p></details>
+    <details class="glass"><summary>How do I get updates?</summary><p>From version 1.1, SpotDex checks for a new version when you open it and asks "Update available" with Yes or No. Tap Yes and it downloads and installs the update (Android asks you to confirm once). If you have 1.0, install the latest APK from this page once to get this.</p></details>
     <details class="glass"><summary>Do I need internet?</summary><p>No. Scanning, cards and your garage all work offline. Internet is only needed for the map and to download the reference car photos the first time.</p></details>
     <details class="glass"><summary>Will I lose my garage if I change phones?</summary><p>Not if you back it up. Settings › Backup saves your whole garage, photos included, as one file you can restore on any phone.</p></details>
     <details class="glass"><summary>Why does my phone warn me about installing it?</summary><p>Android shows that for any app that doesn't come from the Play Store. Allow it once for your browser and install.</p></details>

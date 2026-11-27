@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpotDex: free car spotting app for Android</title>
+<meta name="description" content="Spot cars, collect rarity cards, build your garage. 100% free, no ads, no account, works in every country.">
+<meta property="og:title" content="SpotDex: spot cars, collect cards">
+<meta property="og:description" content="Free car spotting app for Android. No ads, no account, works everywhere.">
+<meta property="og:image" content="assets/garage.jpg">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0D12; --text: #EDEFF4; --dim: #9AA3B5; --amber: #FFB020; --amber-ink: #1A1200;
+    --glass: rgba(255,255,255,.07); --glass-hi: rgba(255,255,255,.11); --edge: rgba(255,255,255,.14);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  /* soft ambient glow, same as the app */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vmax 60vmax at 95% 0%, rgba(255,176,32,.20), transparent 60%),
+      radial-gradient(65vmax 65vmax at 0% 45%, rgba(123,92,255,.20), transparent 60%),
+      radial-gradient(60vmax 60vmax at 90% 100%, rgba(46,139,255,.16), transparent 60%);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .glass {
+    background: linear-gradient(180deg, var(--glass-hi), var(--glass));
+    border: 1px solid var(--edge); border-radius: 22px;
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  nav { position: sticky; top: 12px; z-index: 10; margin-top: 12px; }
+  nav .bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; }
+  nav img { width: 34px; height: 34px; border-radius: 9px; }
+  nav b { font-weight: 800; font-size: 18px; letter-spacing: -.2px; }
+  nav .sp { flex: 1; }
+  nav a.link { color: var(--dim); text-decoration: none; font-weight: 500; font-size: 15px; padding: 6px 10px; }
+  nav a.link:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--amber); color: var(--amber-ink); font-weight: 800; text-decoration: none;
+    border-radius: 16px; padding: 16px 26px; font-size: 17px;
+    box-shadow: 0 10px 30px -10px rgba(255,176,32,.6); transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(255,176,32,.7); }
+  .btn.small { padding: 9px 16px; font-size: 14px; border-radius: 12px; box-shadow: none; }
+  .btn svg { width: 20px; height: 20px; }
+
+  header.hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; font-weight: 900; letter-spacing: -2px; }
+  .hero h1 span { color: var(--amber); }
+  .hero p.lead { font-size: 19px; color: var(--dim); margin: 20px 0 28px; max-width: 520px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  .meta { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  .meta a { color: var(--text); }
+
+  .phones { position: relative; height: 560px; }
+  .phone {
+    position: absolute; width: 240px; border-radius: 34px; padding: 8px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .phone img { display: block; width: 100%; border-radius: 27px; }
+  .phone.a { left: 0; top: 40px; transform: rotate(-6deg); }
+  .phone.b { right: 0; top: 0; transform: rotate(5deg); z-index: 2; }
+
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -1px; margin-bottom: 10px; }
+  .sub { color: var(--dim); font-size: 17px; margin-bottom: 30px; max-width: 620px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat { padding: 22px; }
+  .feat .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255,176,32,.14); color: var(--amber); margin-bottom: 14px; }
+  .feat .ico svg { width: 22px; height: 22px; }
+  .feat h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .feat p { color: var(--dim); font-size: 15px; }
+
+  .rarity { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .rarity span { font-size: 12px; font-weight: 800; letter-spacing: .6px; padding: 5px 12px; border-radius: 999px; border: 1.5px solid; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .shot { border-radius: 26px; overflow: hidden; padding: 8px; }
+  .shot img { display: block; width: 100%; border-radius: 19px; }
+
+  .steps { counter-reset: s; display: grid; gap: 12px; }
+  .step { padding: 18px 20px 18px 66px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 16px;
+    width: 32px; height: 32px; border-radius: 10px; background: var(--amber); color: var(--amber-ink);
+    display: grid; place-items: center; font-weight: 900; }
+  .step b { display: block; margin-bottom: 2px; }
+  .step span { color: var(--dim); font-size: 15px; }
+
+  .dl { padding: 34px; text-align: center; }
+  .dl h2 { margin-bottom: 8px; }
+  .dl .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--edge); box-shadow: none; }
+  .btn.ghost:hover { background: var(--glass); }
+
+  details { padding: 18px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; color: var(--amber); font-weight: 800; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--dim); margin-top: 10px; font-size: 15px; }
+
+  footer { color: var(--dim); font-size: 13px; padding: 40px 0 60px; text-align: center; }
+  footer a { color: var(--dim); }
+
+  @media (max-width: 860px) {
+    header.hero { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .chips { justify-content: center; }
+    .phones { height: 440px; max-width: 380px; margin: 0 auto; width: 100%; }
+    .phone { width: 190px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr; }
+    nav a.link { display: none; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .phones { height: 380px; }
+    .phone { width: 165px; }
+    .btn { width: 100%; }
+    .dl { padding: 24px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav><div class="bar glass">
+    <img src="assets/icon.svg" alt="">
+    <b>SpotDex</b>
+    <span class="sp"></span>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#install">Install</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn small" href="#download">Download</a>
+  </div></nav>
+
+  <header class="hero">
+    <div>
+      <h1>Spot cars.<br>Collect <span>cards.</span></h1>
+      <p class="lead">Snap a car on the street, turn it into a collectible card with its power, value and rarity, and build the garage of your dreams. Completely free.</p>
+      <div class="chips">
+        <span class="chip glass">100% free</span>
+        <span class="chip glass">No ads</span>
+        <span class="chip glass">No account</span>
+        <span class="chip glass">Works in every country</span>
+        <span class="chip glass">Works offline</span>
+      </div>
+      <a class="btn" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm64.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
+        Download for Android
+      </a>
+      <p class="meta">Free APK, about 29 MB. Android 8 or newer. <a href="#download">Other versions</a></p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a glass"><img src="assets/dex.jpg" alt="" loading="eager"></div>
+      <div class="phone b glass"><img src="assets/garage.jpg" alt="" loading="eager"></div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>Everything a car spotter needs</h2>
+    <p class="sub">No subscription, no scan limits and no paywall. Everything is unlocked from day one.</p>
+    <div class="grid">
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Scan any car</h3>
+        <p>Take a photo or pick one from your gallery. The app checks there's really a car in it, right on your phone.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+        <h3>330 cars built in</h3>
+        <p>Supercars, classics, JDM legends and the cars on your street, including Axio, Premio, Noah and the CNG auto-rickshaw.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></div>
+        <h3>Rarity cards</h3>
+        <p>Every spot becomes a card with horsepower, estimated value and origin, from Common to Legendary.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Spot map</h3>
+        <p>See everywhere you've spotted something on a free world map. Your locations never leave your phone.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Levels &amp; challenges</h3>
+        <p>Earn XP, rank up from Rookie Spotter, and clear 21 challenges plus a fresh daily one.</p>
+      </div>
+      <div class="feat glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1-4.5 3.5-4.5S22 17.5 22 20"/></svg></div>
+        <h3>Compare with friends</h3>
+        <p>Swap a QR code or link to see each other's garages on a leaderboard. No server, no sign-up.</p>
+      </div>
+    </div>
+    <div class="rarity">
+      <span style="color:#9AA3B5;border-color:#9AA3B5">COMMON</span>
+      <span style="color:#3DDC84;border-color:#3DDC84">UNCOMMON</span>
+      <span style="color:#3B9BFF;border-color:#3B9BFF">RARE</span>
+      <span style="color:#B46CFF;border-color:#B46CFF">EPIC</span>
+      <span style="color:#FFB020;border-color:#FFB020">LEGENDARY</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <h2>Frosted glass, fast on any phone</h2>
+        <p class="sub">A clean glass look with a tab bar you can press, hold and slide across. On phones that can handle it, panels blur what's behind them; on budget phones the app switches to a lighter look automatically so it stays smooth.</p>
+        <div class="shot glass" style="max-width:420px"><img src="assets/tabbar.png" alt="SpotDex tab bar with the glass bubble sliding onto Dex" loading="lazy"></div>
+      </div>
+      <div class="shot glass" style="max-width:360px;justify-self:center"><img src="assets/card.jpg" alt="A SpotDex card for a Toyota Corolla Axio" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in a minute</h2>
+    <p class="sub">SpotDex isn't on the Play Store yet, so you install the APK file directly.</p>
+    <div class="steps">
+      <div class="step glass"><b>Download the APK</b><span>Tap the download button on your Android phone. Most phones need the standard version.</span></div>
+      <div class="step glass"><b>Open the file</b><span>Open it from your notifications or the Downloads folder. If Android asks, allow your browser or Files app to "install unknown apps".</span></div>
+      <div class="step glass"><b>Tap Install and start spotting</b><span>If Google Play Protect shows a warning, tap "More details" then "Install anyway". It appears because the app isn't from the Play Store.</span></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="dl glass">
+      <img src="assets/icon.svg" alt="" width="72" height="72" style="border-radius:18px;margin-bottom:14px">
+      <h2>Get SpotDex</h2>
+      <p class="sub" style="margin:0 auto">Version 1.0 · Android 8.0 or newer · Free forever</p>
+      <div class="row">
+        <a class="btn" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm64.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M5 21h14"/></svg>
+          Standard (most phones) · 29 MB
+        </a>
+        <a class="btn ghost" href="https://github.com/MrRobloxYT/spotdex/releases/latest/download/SpotDex-arm32.apk">Older phones (32-bit) · 21 MB</a>
+      </div>
+      <p class="meta">If the standard version says "App not installed", your phone needs the 32-bit version.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details class="glass"><summary>Is it really free?</summary><p>Yes. No ads, no subscription, no in-app purchases and no scan limits. The app has no server and collects nothing about you.</p></details>
+    <details class="glass"><summary>Does it work in my country?</summary><p>Yes, everywhere, including Bangladesh. The car list, the map and everything else work worldwide, and prices can be shown in your local currency, like taka.</p></details>
+    <details class="glass"><summary>How does it recognise the car?</summary><p>Your phone checks there's a vehicle in the photo, then you pick the exact model from the built-in list of 330 cars. Want it automatic? Add your own free AI key (Google Gemini, Groq and others offer free tiers) in Settings.</p></details>
+    <details class="glass"><summary>Do I need internet?</summary><p>No. Scanning, cards and your garage all work offline. Internet is only needed for the map and to download the reference car photos the first time.</p></details>
+    <details class="glass"><summary>Will I lose my garage if I change phones?</summary><p>Not if you back it up. Settings › Backup saves your whole garage, photos included, as one file you can restore on any phone.</p></details>
+    <details class="glass"><summary>Why does my phone warn me about installing it?</summary><p>Android shows that for any app that doesn't come from the Play Store. Allow it once for your browser and install.</p></details>
+  </section>
+
+  <footer>
+    SpotDex is an independent, free app. Reference car photos come from <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> under free licences, credited in the app. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>.
+  </footer>
+</div>
+
+</body>
+</html>
